@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14211d">
+<title>Тізгін · YouTube басқару</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314211d'/%3E%3Ccircle cx='12' cy='16' r='5.5' fill='none' stroke='%23f2b632' stroke-width='3'/%3E%3Cpath d='M17 13 27 8M17 19l10 5' stroke='%23f2b632' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f1;--card:#fff;--ink:#14211d;--mute:#596862;--line:#dde3dc;--acc:#0b7558;--acc-ink:#fff;--soft:#e4eee8;--hot:#f2b632;--hot-ink:#2b2002;--bad:#b3341f;--badbg:#fbe9e4;--rail:#14211d;--rail-ink:#dfe8e3;--field:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1714;--card:#18221e;--ink:#e9f0ec;--mute:#9babA4;--line:#2b3833;--acc:#3dbb92;--acc-ink:#06201a;--soft:#20302a;--bad:#f08a74;--badbg:#38201b;--rail:#0a100e;--field:#111b17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Onest,system-ui,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:17px;margin:0 0 12px}
+p{margin:0 0 12px}a{color:var(--acc)}
+.mute{color:var(--mute)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums}
+.app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100dvh}
+.rail{background:var(--rail);color:var(--rail-ink);padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100dvh}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;padding:0 10px 18px}
+.brand svg{width:28px;height:28px}
+.nav a{display:flex;gap:12px;align-items:center;padding:10px;border-radius:9px;color:inherit;text-decoration:none;min-height:44px}
+.nav a:hover{background:#ffffff14}.nav a[aria-current]{background:var(--hot);color:var(--hot-ink);font-weight:600}
+.nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quota{margin-top:auto;padding:10px;font-size:13px;line-height:1.7}
+.quota div{display:flex;justify-content:space-between}
+.main{min-width:0;padding:0 32px 60px;max-width:1240px;width:100%}
+.top{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:16px 0;min-height:76px}
+.top select{max-width:230px}
+.badge{background:var(--hot);color:var(--hot-ink);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:9px 14px;min-height:42px;cursor:pointer;font-weight:500;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--mute)}.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.sm{min-height:34px;padding:5px 10px;font-size:13px}.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.rail :focus-visible{outline-color:var(--hot)}
+input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-height:42px;width:100%}
+textarea{resize:vertical;line-height:1.5}
+label{display:block;font-size:13px;font-weight:500;margin-bottom:5px}
+.f{margin-bottom:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>.g{flex:1 1 260px}.row>.s{flex:1 1 140px}
+.count{float:right;color:var(--mute);font-weight:400}.over{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.stats>div{background:var(--card);padding:16px 18px}.stats b{display:block;font-size:25px;line-height:1.25;letter-spacing:-.02em}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px;margin-top:18px}
+.vid{min-width:0}.th{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--soft)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.x{position:absolute;left:8px;bottom:8px;background:var(--hot);color:var(--hot-ink);font-weight:700;border-radius:6px;padding:2px 8px}
+.dur{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;border-radius:5px;padding:1px 6px;font-size:12px}
+.vid h3{font-size:15px;line-height:1.35;margin:9px 0 4px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vid h3 a{color:inherit;text-decoration:none}.vid h3 a:hover{text-decoration:underline}
+.vid .btn{margin-top:8px}
+.list{list-style:none;margin:0;padding:0}.list>li{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.list>li:first-child{border-top:0}.list .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.mini{width:112px;aspect-ratio:16/9;border-radius:7px;object-fit:cover;background:var(--soft);flex:none}
+.ava{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--soft);flex:none}
+.end{text-align:right;flex:none}.up{color:var(--acc);font-weight:600}.down{color:var(--bad);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.note{border-radius:10px;padding:12px 14px;margin-top:16px;background:var(--soft)}.note.bad{background:var(--badbg);color:var(--bad)}
+.note .btn{margin-top:8px;color:var(--ink)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{background:var(--soft);border:0;border-radius:7px;padding:6px 10px;cursor:pointer;font-size:13px}
+.chip:hover{outline:1px solid var(--acc)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:8px 14px;min-height:40px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.chart{position:relative}.chart svg{display:block;width:100%;height:220px;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);border-radius:7px;padding:6px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-115%);display:none}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc);border-radius:0 4px 4px 0}
+.score{font-size:46px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.checks{list-style:none;padding:0;margin:14px 0 0}.checks li{display:flex;gap:9px;padding:6px 0;font-size:14px}
+.checks li::before{content:"○";color:var(--mute);width:16px;flex:none}.checks li.ok::before{content:"✓";color:var(--acc);font-weight:700}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.diff>div{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;border-radius:8px;background:var(--soft);font-size:14px;max-height:260px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:6px 8px;border-top:1px solid var(--line)}
+.load{padding:36px 0;color:var(--mute)}.load::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;margin-right:10px;vertical-align:-2px;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(1turn)}}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:90vw;z-index:9}#toast.on{opacity:1}
+ol.steps{padding-left:20px}ol.steps li{margin-bottom:8px}code{background:var(--soft);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+details summary{cursor:pointer;padding:6px 0;color:var(--mute);font-size:13px}
+@media(max-width:860px){
+.app{display:block}.rail{position:fixed;z-index:5;top:auto;bottom:0;left:0;right:0;height:auto;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.brand,.quota{display:none}.nav{display:grid;grid-template-columns:repeat(6,1fr)}.nav a{flex-direction:column;gap:2px;font-size:11px;padding:6px 0;justify-content:center;min-width:0}
+.main{padding:0 16px 100px}.top{min-height:0;padding:12px 0}.top select{flex:1;max-width:none;min-width:0}
+.two,.diff{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}.stats>div{padding:12px 14px}.stats b{font-size:21px}
+h1{font-size:23px}.card{padding:14px}.mini{width:88px}.list>li{gap:10px}#toast{bottom:84px}input,select,textarea{font-size:16px}
+.vids{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 12px}.vid h3{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.load::before{animation:none}#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="rail">
+<div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#f2b632" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="16" r="6.5"/><path d="M17 12.500 29 7M17 19.500 29 25"/></svg>Тізгін</div>
+<nav class="nav" id="nav" aria-label="Негізгі мәзір"></nav>
+<div class="quota num" id="quota"></div>
+</aside>
+<main class="main"><div class="top" id="top"></div><div id="view"></div></main>
+</div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+/* ---------- көмекші ---------- */
+const $=s=>document.querySelector(s);
+class Raw{constructor(s){this.s=s}toString(){return this.s}}
+const raw=s=>new Raw(s);
+const esc=v=>v instanceof Raw?v.s:Array.isArray(v)?v.map(esc).join(''):v==null||v===false?'':String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const h=(s,...v)=>raw(s.reduce((a,x,i)=>a+x+(i<v.length?esc(v[i]):''),''));
+const DAY=864e5;
+const fmt=n=>{n=+n||0;const a=Math.abs(n),d=(x,u)=>(x<10?x.toFixed(1):Math.round(x)+'').replace('.',',').replace(',0','')+' '+u,s=n<0?'−':'';return a>=1e9?s+d(a/1e9,'млрд'):a>=1e6?s+d(a/1e6,'млн'):a>=1e4?s+d(a/1e3,'мың'):s+Math.round(a).toString().replace(/\B(?=(\d{3})+$)/g,' ')};
+const ago=t=>{const m=(Date.now()-new Date(t))/6e4;return m<60?Math.max(1,Math.round(m))+' мин бұрын':m<1440?Math.round(m/60)+' сағ бұрын':m<43200?Math.round(m/1440)+' күн бұрын':m<525600?Math.round(m/43200)+' ай бұрын':Math.floor(m/525600)+' жыл бұрын'};
+const secs=s=>{const m=/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(s||'')||[];return(+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0)};
+const clock=s=>{const p=n=>String(n).padStart(2,'0');return s>=3600?Math.floor(s/3600)+':'+p(Math.floor(s/60)%60)+':'+p(s%60):Math.floor(s/60)+':'+p(s%60)};
+const median=a=>{if(!a.length)return 0;a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const chunk=(a,n)=>{const r=[];for(let i=0;i<a.length;i+=n)r.push(a.slice(i,i+n));return r};
+const pool=async(a,n,f)=>{const r=[];let i=0;await Promise.all(Array.from({length:Math.min(n,a.length)},async()=>{while(i<a.length){const k=i++;r[k]=await f(a[k],k)}}));return r};
+const bytes=s=>new TextEncoder().encode(s).length;
+const iso=d=>new Date(d).toISOString().slice(0,10);
+let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)};
+const okUrl=u=>/^(https:\/\/|data:image\/)/.test(u||'')?u:'';
+
+/* ---------- сақтау ---------- */
+const mem={};
+const store=(area,pre)=>({get(k,d){try{const v=area.getItem(pre+k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch{return k in mem?mem[k]:d}},set(k,v){try{area.setItem(pre+k,JSON.stringify(v));delete mem[k]}catch{mem[k]=v}}});
+const cfg=store(localStorage,'tz:'),ses=store(sessionStorage,'tz:');
+let demo=cfg.get('demo',false);
+const own=()=>store(localStorage,demo?'tz:demo:':'tz:');
+const S={ideas:null,range:28,comments:null,cf:'open',vids:null,vq:'',feedSort:'vph'};
+
+/* ---------- квота ---------- */
+const ptDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date());
+const quota=()=>{const q=cfg.get('quota',{});return q.d===ptDay()?q:{d:ptDay(),u:0,s:0}};
+const spend=(u,s)=>{if(demo)return;const q=quota();q.u+=u;q.s+=s;cfg.set('quota',q);drawQuota()};
+const drawQuota=()=>{const q=demo?{u:0,s:0}:quota();$('#quota').innerHTML=h`<div><span>Іздеу</span><span>${q.s} / 100</span></div><div><span>API бірлігі</span><span>${fmt(q.u)} / 10 мың</span></div>`};
+
+/* ---------- кіру ---------- */
+const SCOPE='https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly';
+const chans=()=>demo?[Demo.me]:cfg.get('chans',[]);
+const active=()=>{const l=chans();return l.find(c=>c.id===cfg.get('active',''))||l[0]};
+const tokenOf=id=>{const t=ses.get('tok',{})[id];return t&&t.exp>Date.now()+6e4?t.v:null};
+class AppErr extends Error{constructor(m,code){super(m);this.code=code}}
+let gsi;
+const loadGsi=()=>gsi||(gsi=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=()=>{gsi=null;no(new AppErr('Google кіру терезесі жүктелмеді. Интернетті не жарнама бұғаттағышты тексер.'))};document.head.append(s)}));
+async function signIn(expect){
+  const cid=cfg.get('cid','');if(!cid){location.hash='settings';throw new AppErr('Алдымен Client ID енгіз.')}
+  await loadGsi();
+  const r=await new Promise((ok,no)=>google.accounts.oauth2.initTokenClient({client_id:cid,scope:SCOPE,callback:x=>x.error?no(new AppErr('Google рұқсат бермеді: '+x.error)):ok(x),error_callback:e=>no(new AppErr(e.type==='popup_failed_to_open'?'Браузер терезені бұғаттады. Осы сайтқа pop-up рұқсатын бер.':'Кіру терезесі жабылды.'))}).requestAccessToken({prompt:'select_account'}));
+  if(!google.accounts.oauth2.hasGrantedAllScopes(r,...SCOPE.split(' ')))throw new AppErr('Рұқсаттың бәрі берілмеді. Қайта кіріп, екі белгіні де қой.');
+  const d=await call('https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&mine=true',{},r.access_token);spend(1,0);
+  const c=d.items&&d.items[0];if(!c)throw new AppErr('Бұл аккаунтта YouTube арна жоқ. Кіргенде арнаның өзін таңда.');
+  const me={id:c.id,title:c.snippet.title,img:c.snippet.thumbnails.default.url,up:c.contentDetails.relatedPlaylists.uploads};
+  const l=cfg.get('chans',[]).filter(x=>x.id!==me.id);cfg.set('chans',[...l,me]);
+  const t=ses.get('tok',{});t[me.id]={v:r.access_token,exp:Date.now()+(+r.expires_in||3600)*1e3};ses.set('tok',t);
+  cfg.set('active',me.id);reset();
+  toast(expect&&expect!==me.id?'Басқа арна таңдалды: '+me.title:me.title+' қосылды');
+}
+const reset=()=>{cache.clear();S.comments=S.vids=null};
+
+/* ---------- API ---------- */
+const cache=new Map();
+const REASON={quotaExceeded:'Бүгінгі лимит бітті. Ол Калифорния уақытымен түн ортасында жаңарады.',dailyLimitExceeded:'Бүгінгі лимит бітті.',rateLimitExceeded:'Сұраныс тым жиі кетті. Бір минуттан соң қайтала.',accessNotConfigured:'Google Cloud жобасында осы API қосылмаған. Library бөлімінен Enable бас.',commentsDisabled:'Бұл видеода пікір жабық.',insufficientPermissions:'Рұқсат жеткіліксіз. Арнаны қайта қос.',forbidden:'Google бұл әрекетке рұқсат бермеді.',playlistNotFound:'Арнада ашық видео жоқ.',videoNotFound:'Видео табылмады.'};
+async function call(url,opt,token){
+  let r;try{r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+token,...(opt.headers||{})}})}catch{throw new AppErr('YouTube-қа қосыла алмады. Интернетті тексер.')}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){const e=(d.error&&d.error.errors||[])[0]||{};if(r.status===401)throw new AppErr('Кіру мерзімі бітті.','auth');throw new AppErr(REASON[e.reason]||(d.error&&d.error.message)||'YouTube қатесі '+r.status,e.reason)}
+  return d}
+function need(){const c=active();if(!c)throw new AppErr('Арна қосылмаған.','nochan');const t=tokenOf(c.id);if(!t)throw new AppErr('Кіру мерзімі бітті. Google рұқсаты бір сағатқа беріледі.','auth');return t}
+async function api(path,params,{method='GET',body,analytics}={}){
+  if(demo)return Demo.api(path,params,method,body);
+  const token=need(),url=(analytics?'https://youtubeanalytics.googleapis.com/v2/':'https://www.googleapis.com/youtube/v3/')+path+'?'+new URLSearchParams(params);
+  const key=active().id+url,ttl=path==='search'?6*36e5:6e5;
+  if(method==='GET'){const c=cache.get(key);if(c&&Date.now()-c.t<ttl)return structuredClone(c.d)}
+  if(!analytics)spend(path==='search'?0:method==='GET'?1:50,path==='search'?1:0);
+  const d=await call(url,{method,...(body?{body:JSON.stringify(body),headers:{'Content-Type':'application/json'}}:{})},token);
+  if(method==='GET')cache.set(key,{t:Date.now(),d:structuredClone(d)});else cache.clear();
+  return d}
+const report=p=>api('reports',{ids:'channel==MINE',...p},{analytics:true}).then(d=>(d.rows||[]).map(r=>Object.fromEntries(d.columnHeaders.map((c,i)=>[c.name,r[i]]))));
+
+const toVid=v=>({id:v.id,title:v.snippet.title,ch:v.snippet.channelId,chT:v.snippet.channelTitle,at:v.snippet.publishedAt,img:okUrl((v.snippet.thumbnails.medium||v.snippet.thumbnails.default||{}).url),tags:v.snippet.tags||[],views:+(v.statistics||{}).viewCount||0,likes:+(v.statistics||{}).likeCount||0,sec:secs((v.contentDetails||{}).duration),priv:(v.status||{}).privacyStatus});
+const short=v=>v.sec>0&&v.sec<=180;
+const getVids=async(ids,part='snippet,statistics,contentDetails')=>(await pool(chunk([...new Set(ids)],50),5,c=>api('videos',{part,id:c.join(','),maxResults:50}))).flatMap(d=>d.items||[]).map(toVid);
+const getChans=async ids=>(await pool(chunk([...new Set(ids)],50),5,c=>api('channels',{part:'snippet,statistics,contentDetails',id:c.join(','),maxResults:50}))).flatMap(d=>d.items||[]).map(toChan);
+const toChan=c=>({id:c.id,title:c.snippet.title,img:okUrl(c.snippet.thumbnails.default.url),subs:+c.statistics.subscriberCount||0,hid:c.statistics.hiddenSubscriberCount,up:c.contentDetails.relatedPlaylists.uploads});
+const uploads=async(up,n)=>{try{return((await api('playlistItems',{part:'contentDetails',playlistId:up,maxResults:n})).items||[]).map(i=>i.contentDetails.videoId)}catch(e){if(e.code==='playlistNotFound')return[];throw e}};
+/* видеоны сол арнаның өз форматындағы (Shorts не ұзын) медианасымен салыстыру */
+function multiply(v,base){let b=base.filter(x=>x.id!==v.id&&short(x)===short(v));const old=b.filter(x=>Date.now()-new Date(x.at)>3*DAY);if(old.length>=3)b=old;if(b.length<3)return null;const m=median(b.map(x=>x.views));return m>0?v.views/m:null}
+const xText=x=>x>=100?Math.round(x)+'×':x.toFixed(1).replace('.',',')+'×';
+const isChan=q=>/^@|youtube\.com\/|^UC[\w-]{22}$/.test(q);
+async function findChan(q){
+  q=q.trim();let p;const id=/(UC[\w-]{22})/.exec(q),hd=/@([^\s/?#]+)/.exec(q);
+  if(hd)p={forHandle:'@'+decodeURIComponent(hd[1])};else if(id)p={id:id[1]};else throw new AppErr('Арнаны @handle не youtube.com сілтемесі түрінде жаз.');
+  const d=await api('channels',{part:'snippet,statistics,contentDetails',...p});if(!d.items||!d.items[0])throw new AppErr('Мұндай арна табылмады: '+q);return toChan(d.items[0])}
+
+/* ---------- қабық ---------- */
+const NAV=[['ideas','Идея','M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c.8.8 1 1.500 1 2.500h6c0-1 .2-1.700 1-2.500A6 6 0 0 0 12 3Z'],['rivals','Бәсеке','M4 20V10M10 20V4M16 20v-7M22 20H2'],['channel','Арнам','M3 17l6-6 4 4 8-9M21 6v5M21 6h-5'],['videos','Видео','M3 6h18v12H3zM10 9.500v5l4.500-2.500z'],['comments','Пікір','M4 5h16v11H10l-5 4v-4H4z'],['settings','Баптау','M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4']];
+function shell(){
+  const r=route()[0];
+  $('#nav').innerHTML=NAV.map(([k,t,d])=>h`<a href="#${k}" ${raw(k===r?'aria-current="page"':'')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${t}</span></a>`).join('');
+  const l=chans(),a=active();
+  $('#top').innerHTML=h`${demo?h`<span class="badge">Демо дерек</span><button class="btn sm" data-act="demoOff">Демодан шығу</button>`:l.length?h`<select id="pick" aria-label="Арна">${l.map(c=>h`<option value="${c.id}" ${raw(c.id===a.id?'selected':'')}>${c.title}</option>`)}</select>${tokenOf(a.id)?'':h`<button class="btn pri" data-act="login">Қайта кіру</button>`}<button class="btn" data-act="add">Арна қосу</button>`:''}`;
+  drawQuota()}
+const route=()=>(location.hash.slice(1)||'ideas').split('/');
+let gen=0;
+const V={};
+async function render(){
+  const g=++gen,[r,arg]=route(),v=$('#view');shell();
+  if(r!=='settings'&&!chans().length){v.innerHTML=welcome();return}
+  v.innerHTML='<div class="load">Жүктеліп жатыр</div>';
+  try{const out=await(V[r]||V.ideas)(arg);if(g!==gen)return;v.innerHTML=out;if(r==='channel')hoverChart();if(r==='videos'&&arg)liveEdit()}
+  catch(e){if(g===gen)v.innerHTML=errBox(e)}}
+const errBox=e=>{if(!(e instanceof AppErr))console.error(e);return h`<div class="note bad" role="alert">${e.message}<br>${e.code==='auth'?h`<button class="btn" data-act="login">Қайта кіру</button>`:h`<button class="btn" data-act="retry">Қайталау</button>`}</div>`};
+const welcome=()=>h`<h1>YouTube тізгіні өз қолыңда</h1><p class="mute">Аутлаер идеялар, бәсекелестер, арна статистикасы, видео түзету және пікірлер. Бәрі YouTube-тың ресми API-і арқылы, аралық серверсіз.</p><div class="row"><a class="btn pri" href="#settings">Арнамды қосу</a><button class="btn" data-act="demoOn">Демоны көру</button></div>`;
+const card=(v,extra)=>h`<article class="vid"><a class="th" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${v.img}" alt="" loading="lazy">${v.x?h`<span class="x num">${xText(v.x)}</span>`:''}<span class="dur num">${clock(v.sec)}</span></a><h3><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${v.title}</a></h3><div class="mute small num">${v.chT}${v.subs!=null?h` · ${fmt(v.subs)} жазылушы`:''}<br>${fmt(v.views)} қаралым · ${ago(v.at)}</div>${extra||''}</article>`;
+
+/* ---------- 1. Идея ---------- */
+const IDEA={q:'',type:'any',days:'90',lang:'en',max:'100000',min:'3'};
+const sel=(name,val,opts)=>h`<select id="${name}" name="${name}">${opts.map(([v,t])=>h`<option value="${v}" ${raw(String(val)===v?'selected':'')}>${t}</option>`)}</select>`;
+V.ideas=async()=>{const f=own().get('idea',IDEA),r=S.ideas;
+return h`<h1>Идея іздеу</h1><p class="mute">Арнаның өз деңгейінен әлдеқайда көп қаралған видеоларды табады.</p>
+<form class="card" data-form="ideas"><div class="row"><div class="g"><label for="q">Кілт сөз не бәсекелес арна</label><input id="q" name="q" value="${f.q}" placeholder="eye test немесе @handle" required autocomplete="off"></div><button class="btn pri">Іздеу</button></div>
+<div class="row" style="margin-top:12px"><div class="s"><label for="type">Формат</label>${sel('type',f.type,[['any','Бәрі'],['short','3 минутқа дейін'],['long','3 минуттан ұзын']])}</div><div class="s"><label for="days">Шыққан уақыты</label>${sel('days',f.days,[['7','7 күн'],['30','30 күн'],['90','90 күн'],['365','1 жыл']])}</div><div class="s"><label for="lang">Тілі</label>${sel('lang',f.lang,[['','Кез келген'],['en','Ағылшын'],['ru','Орыс'],['kk','Қазақ']])}</div><div class="s"><label for="max">Арна көлемі</label>${sel('max',f.max,[['0','Кез келген'],['10000','10 мыңға дейін'],['100000','100 мыңға дейін'],['1000000','1 млн-ға дейін']])}</div><div class="s"><label for="min">Кемінде</label>${sel('min',f.min,[['0','Бәрі'],['2','2 есе'],['3','3 есе'],['10','10 есе']])}</div></div></form><div id="out">${r?ideaOut(r):''}</div>`};
+async function runIdeas(f){
+  const base={};let vids,chs;
+  if(isChan(f.q)){const c=await findChan(f.q);vids=await getVids(await uploads(c.up,50));base[c.id]=vids;chs=[c];
+    const lim=Date.now()-f.days*DAY;return{f,chan:c,vids:finish(vids.filter(v=>new Date(v.at)>lim&&fits(v,f)),base,chs),n:vids.length}}
+  const p={part:'snippet',type:'video',q:f.q,maxResults:50,order:'viewCount',publishedAfter:new Date(Math.floor((Date.now()-f.days*DAY)/36e5)*36e5).toISOString().replace('.000','')};
+  if(f.lang)p.relevanceLanguage=f.lang;if(f.type==='short')p.videoDuration='short';
+  const s=await api('search',p);const found=await getVids((s.items||[]).map(i=>i.id.videoId).filter(Boolean));
+  if(!found.length)return{f,vids:[],n:0};
+  chs=await getChans(found.map(v=>v.ch));
+  const small=chs.filter(c=>!+f.max||(!c.hid&&c.subs<=+f.max)),okc=new Set(small.map(c=>c.id));
+  vids=found.filter(v=>okc.has(v.ch)&&fits(v,f));
+  const need=small.filter(c=>vids.some(v=>v.ch===c.id)),ids=await pool(need,6,c=>uploads(c.up,20));
+  const all=new Map((await getVids(ids.flat())).map(v=>[v.id,v]));need.forEach((c,i)=>base[c.id]=ids[i].map(x=>all.get(x)).filter(Boolean));
+  return{f,vids:finish(vids,base,chs),n:found.length,key:keyScore(f.q,found,chs),tags:topTags(found,f.q)}}
+const fits=(v,f)=>f.type==='any'||(f.type==='short')===short(v);
+const finish=(vids,base,chs)=>{const m=new Map(chs.map(c=>[c.id,c]));return vids.map(v=>({...v,subs:(m.get(v.ch)||{}).subs,x:multiply(v,base[v.ch]||[])})).sort((a,b)=>(b.x||0)-(a.x||0))};
+function keyScore(q,vids,chs){
+  const m=new Map(chs.map(c=>[c.id,c])),vpd=median(vids.map(v=>v.views/Math.max(1,(Date.now()-new Date(v.at))/DAY)));
+  const demand=Math.min(100,Math.round(Math.log10(vpd+1)*20)),big=vids.filter(v=>(m.get(v.ch)||{}).subs>1e5).length/vids.length,exact=vids.filter(v=>v.title.toLowerCase().includes(q.toLowerCase())).length/vids.length;
+  const comp=Math.round(big*65+exact*35);return{score:Math.round(demand*.6+(100-comp)*.4),demand,comp,vpd,big}}
+function topTags(vids,q){const c={};vids.forEach(v=>new Set(v.tags.map(t=>t.toLowerCase().trim())).forEach(t=>{if(t.length<40&&t!==q.toLowerCase())c[t]=(c[t]||0)+1}));return Object.entries(c).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,18)}
+function ideaOut(r){
+  const min=+r.f.min,l=r.vids.filter(v=>!min||(v.x||0)>=min),k=r.key;
+  return h`${k?h`<section class="stats"><div><b class="num">${k.score}/100</b><span class="mute small">кілт сөз баллы, біздің бағалау</span></div><div><b class="num">${fmt(k.vpd)}</b><span class="mute small">күніне қаралым, табылғандардың ортасы</span></div><div><b class="num">${Math.round(k.big*100)}%</b><span class="mute small">100 мыңнан ірі арналар үлесі</span></div><div><b class="num">${k.comp}/100</b><span class="mute small">бәсеке, төмені жақсы</span></div></section>`:''}
+${r.tags&&r.tags.length?h`<section class="card"><h2>Жиі қойылған тегтер</h2><div class="chips">${r.tags.map(([t,n])=>h`<button class="chip" data-act="tag" data-v="${t}" title="Осы сөзбен іздеу">${t} <span class="mute">${n}</span></button>`)}</div></section>`:''}
+<h2 style="margin-top:24px">${l.length} видео табылды <span class="mute small">(${r.n} видео тексерілді${r.chan?', '+r.chan.title:''})</span></h2>
+${l.length?h`<div class="vids">${l.map(v=>card(v,r.chan?'':h`<button class="btn sm" data-act="rival" data-v="${v.ch}">Бәсекелеске қосу</button>`))}</div><p class="mute small" style="margin-top:20px">Сары сан: видео қаралымы сол арнаның соңғы видеоларының медианасынан неше есе көп. Салыстыруға видеосы аз арналарда көрсетілмейді.</p>`:h`<p class="mute">Бұл сүзгімен ештеңе шықпады. «Кемінде» шегін түсір, не уақытты ұзарт.</p>`}`}
+
+/* ---------- 2. Бәсекелестер ---------- */
+V.rivals=async()=>{
+  const ids=own().get('rivals',[]);const head=h`<h1>Бәсекелестер</h1><p class="mute">Арналардың соңғы видеолары және қазіргі жылдамдығы.</p><form class="card row" data-form="rival"><div class="g"><label for="rq">Арна</label><input id="rq" name="q" placeholder="@handle не youtube.com сілтемесі" required autocomplete="off"></div><button class="btn pri">Қосу</button></form>`;
+  if(!ids.length)return h`${head}<p class="mute" style="margin-top:20px">Тізім бос. Өзің қарап жүрген арнаның @handle атын қос.</p>`;
+  const chs=await getChans(ids),lists=await pool(chs,6,c=>uploads(c.up,20)),all=new Map((await getVids(lists.flat())).map(v=>[v.id,v]));
+  const snap=own().get('snap',{}),now=Date.now(),next={};let feed=[];
+  chs.forEach((c,i)=>{c.v=lists[i].map(x=>all.get(x)).filter(Boolean);c.med=median(c.v.map(v=>v.views));const ts=c.v.map(v=>+new Date(v.at));c.week=c.v.length>1?(c.v.length-1)/Math.max(1/7,(Math.max(...ts)-Math.min(...ts))/(7*DAY)):0;
+    c.v.forEach(v=>{const s=snap[v.id],h1=s&&now-s[0]>=36e5;v.vph=h1?Math.max(0,(v.views-s[1])/((now-s[0])/36e5)):v.views/Math.max(1,(now-new Date(v.at))/36e5);v.real=h1;next[v.id]=s&&!h1?s:[now,v.views];v.x=multiply(v,c.v);v.subs=c.subs;feed.push(v)})});
+  own().set('snap',next);S.feed=feed;
+  return h`${head}<section class="card"><ul class="list">${chs.map(c=>h`<li><img class="ava" src="${c.img}" alt=""><div class="t"><a href="https://www.youtube.com/channel/${c.id}" target="_blank" rel="noopener"><b>${c.title}</b></a><div class="mute small num">${c.hid?'жазылушысы жасырын':fmt(c.subs)+' жазылушы'} · медиана ${fmt(c.med)} қаралым · аптасына ${c.week.toFixed(1).replace('.',',')} видео</div></div><button class="btn sm" data-act="unrival" data-v="${c.id}" aria-label="${c.title} арнасын алып тастау">Алып тастау</button></li>`)}</ul></section>
+  <div class="head" style="margin-top:26px"><h2 style="margin:0">Соңғы видеолар</h2><div class="seg">${[['vph','Жылдам'],['x','Аутлаер'],['at','Жаңа']].map(([k,t])=>h`<button data-act="feed" data-v="${k}" aria-pressed="${S.feedSort===k}">${t}</button>`)}</div></div><div id="feed">${feedOut()}</div>`};
+const feedOut=()=>{const k=S.feedSort,l=[...S.feed].sort((a,b)=>k==='at'?new Date(b.at)-new Date(a.at):(b[k]||0)-(a[k]||0)).slice(0,36);return h`<div class="vids">${l.map(v=>card(v,h`<div class="small num"><b>${fmt(v.vph)}</b> қаралым/сағ <span class="mute">${v.real?'соңғы өлшемнен':'шыққаннан бергі орташа'}</span></div>`))}</div>`};
+
+/* ---------- 3. Арнам ---------- */
+const SRC={YT_SEARCH:'YouTube іздеу',SUBSCRIBER:'Басты бет және жазылымдар',RELATED_VIDEO:'Ұсынылған видео',SHORTS:'Shorts лентасы',EXT_URL:'Сыртқы сайттар',YT_CHANNEL:'Арна беттері',NO_LINK_OTHER:'Тікелей не белгісіз',PLAYLIST:'Плейлист',NOTIFICATION:'Хабарлама',YT_OTHER_PAGE:'YouTube басқа беттері',END_SCREEN:'Соңғы экран',ADVERTISING:'Жарнама',HASHTAGS:'Хэштег',SOUND_PAGE:'Дыбыс беті'};
+V.channel=async()=>{
+  const n=S.range,to=iso(Date.now()),from=iso(Date.now()-(2*n+4)*DAY);
+  let days=await report({startDate:from,endDate:to,dimensions:'day',sort:'day',metrics:'views,estimatedMinutesWatched,subscribersGained,subscribersLost'});
+  const head=h`<div class="head"><div><h1>${active().title}</h1><p class="mute" style="margin:0">Соңғы ${n} күн, алдыңғы ${n} күнмен салыстырғанда.</p></div><div class="seg">${[7,28,90].map(d=>h`<button data-act="range" data-v="${d}" aria-pressed="${n===d}">${d} күн</button>`)}</div></div>`;
+  if(!days.length)return h`${head}<p class="note">YouTube Analytics бұл арнаға әлі дерек бермеді. Жаңа арнада дерек 2–3 күн кешігеді.</p>`;
+  const last=+new Date(days[days.length-1].day),a0=iso(last-(n-1)*DAY),a1=iso(last),b0=iso(last-(2*n-1)*DAY),b1=iso(last-n*DAY);
+  const by=new Map(days.map(d=>[d.day,d])),span=s=>Array.from({length:n},(_,i)=>{const k=iso(+new Date(s)+i*DAY);return by.get(k)||{day:k,views:0,estimatedMinutesWatched:0,subscribersGained:0,subscribersLost:0}});
+  const cur=span(a0),prev=span(b0),sum=(l,k)=>l.reduce((s,d)=>s+d[k],0);
+  const vm='views,estimatedMinutesWatched,averageViewPercentage,subscribersGained',soft=p=>p.catch(e=>{if(e.code==='auth')throw e;return null});
+  const [src,ty,va,vb,ch]=await Promise.all([soft(report({startDate:a0,endDate:a1,dimensions:'insightTrafficSourceType',metrics:'views,estimatedMinutesWatched',sort:'-views'})),soft(report({startDate:iso(last-364*DAY),endDate:a1,dimensions:'day,creatorContentType',metrics:'views,estimatedMinutesWatched'})),report({startDate:a0,endDate:a1,dimensions:'video',metrics:vm,sort:'-views',maxResults:200}),report({startDate:b0,endDate:b1,dimensions:'video',metrics:vm,sort:'-views',maxResults:200}),getChans([active().id])]);
+  const pv=new Map(vb.map(v=>[v.video,v.views])),cv=new Map(va.map(v=>[v.video,v])),ids=[...new Set([...va.map(v=>v.video),...vb.map(v=>v.video)])];
+  const mv=ids.map(id=>({id,now:(cv.get(id)||{}).views||0,was:pv.get(id)||0,pct:(cv.get(id)||{}).averageViewPercentage})).map(v=>({...v,d:v.now-v.was}));
+  const up=[...mv].sort((a,b)=>b.d-a.d).filter(v=>v.d>0).slice(0,5),down=[...mv].sort((a,b)=>a.d-b.d).filter(v=>v.d<0).slice(0,5),meta=new Map((await getVids([...up,...down].map(v=>v.id))).map(v=>[v.id,v]));
+  const delta=(a,b)=>b?h`<span class="${a>=b?'up':'down'}">${a>=b?'▲':'▼'} ${Math.abs(Math.round((a-b)/b*100))}%</span>`:h`<span class="mute">алдыңғы дерек жоқ</span>`;
+  const st=(t,a,b,f=fmt)=>h`<div><span class="mute small">${t}</span><b class="num">${f(a)}</b><span class="small num">${delta(a,b)}</span></div>`;
+  const net=l=>sum(l,'subscribersGained')-sum(l,'subscribersLost'),tot=(src||[]).reduce((s,x)=>s+x.views,0),longH=(ty||[]).filter(r=>!/short/i.test(r.creatorContentType)).reduce((s,r)=>s+r.estimatedMinutesWatched,0)/60,sb=ch[0]?ch[0].subs:0;
+  const mvl=(l,e)=>l.length?h`<ul class="list">${l.map(v=>{const m=meta.get(v.id)||{};return h`<li><img class="mini" src="${m.img||''}" alt=""><div class="t"><a href="#videos/${v.id}">${m.title||'Өшірілген видео'}</a><div class="mute small num">${fmt(v.was)} → ${fmt(v.now)} қаралым${v.pct!=null?` · ${Math.round(v.pct)}% көрілген`:''}</div></div><span class="end num ${v.d>0?'up':'down'}">${v.d>0?'+':''}${fmt(v.d)}</span></li>`})}</ul>`:h`<p class="mute">${e}</p>`;
+  const goal=(t,v,g)=>h`<div class="f"><div class="head small"><span>${t}</span><span class="num">${fmt(v)} / ${fmt(g)}</span></div><div class="bar"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`;
+  return h`${head}<section class="stats">${st('Қаралым',sum(cur,'views'),sum(prev,'views'))}${st('Көру уақыты, сағат',sum(cur,'estimatedMinutesWatched')/60,sum(prev,'estimatedMinutesWatched')/60)}<div><span class="mute small">Жазылушы өсімі</span><b class="num">${net(cur)>0?'+':''}${fmt(net(cur))}</b><span class="small mute num">алдыңғы кезең: ${fmt(net(prev))}</span></div><div><span class="mute small">Барлық жазылушы</span><b class="num">${fmt(sb)}</b><span class="small mute">YouTube дөңгелектеп береді</span></div></section>
+  <section class="card"><h2>Күндік қаралым</h2>${chart(cur)}<details><summary>Кесте түрінде</summary><table><tr><th>Күн</th><th>Қаралым</th><th>Сағат</th></tr>${[...cur].reverse().map(d=>h`<tr><td>${d.day}</td><td>${fmt(d.views)}</td><td>${fmt(d.estimatedMinutesWatched/60)}</td></tr>`)}</table></details></section>
+  <div class="two"><section class="card"><h2>Өсіп жатқан видеолар</h2>${mvl(up,'Бұл кезеңде өскен видео жоқ.')}</section><section class="card"><h2>Қайдан келеді</h2>${src&&src.length?src.slice(0,7).map(s=>h`<div class="f"><div class="head small"><span>${SRC[s.insightTrafficSourceType]||s.insightTrafficSourceType}</span><span class="num">${Math.round(s.views/tot*100)}%</span></div><div class="bar"><i style="width:${s.views/tot*100}%"></i></div></div>`):h`<p class="mute">Дерек жоқ.</p>`}</section></div>
+  <div class="two"><section class="card"><h2>Құлап жатқан видеолар</h2>${mvl(down,'Құлаған видео жоқ.')}</section><section class="card"><h2>Монетизацияға дейін</h2>${goal('Жазылушы',sb,1000)}${ty?goal('Shorts-сыз көру сағаты, 365 күн',longH,4000):h`<p class="mute">Көру сағаты бойынша дерек келмеді.</p>`}<p class="mute small">Шамамен. Нақты есеп пен қазіргі шартты YouTube Studio-дан қара.</p></section></div>`};
+function chart(d){
+  const W=1000,H=220,P=8,mx=Math.max(1,...d.map(x=>x.views)),X=i=>d.length<2?W/2:i/(d.length-1)*W,Y=v=>H-24-(v/mx)*(H-24-P-16);S.chart={d,mx};
+  const pts=d.map((x,i)=>X(i).toFixed(1)+','+Y(x.views).toFixed(1));
+  return h`<div class="chart" id="chart"><div class="head small mute num"><span>ең көбі ${fmt(mx)}</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Күндік қаралым графигі"><path d="M0 ${H-24}H${W}" stroke="var(--line)" vector-effect="non-scaling-stroke"/><path d="M0 ${Y(mx)}H${W}" stroke="var(--line)" vector-effect="non-scaling-stroke"/><polygon points="0,${H-24} ${pts.join(' ')} ${W},${H-24}" fill="var(--acc)" opacity=".1"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path id="cx" stroke="var(--mute)" vector-effect="non-scaling-stroke"/></svg><div class="head small mute num" style="margin-top:-18px"><span>${d[0].day.slice(5)}</span><span>${d[d.length-1].day.slice(5)}</span></div><div class="tip num" id="tip"></div></div>`}
+function hoverChart(){const el=$('#chart');if(!el)return;const sv=el.querySelector('svg'),t=$('#tip'),{d}=S.chart;
+  const mv=e=>{const r=sv.getBoundingClientRect(),i=Math.max(0,Math.min(d.length-1,Math.round((e.clientX-r.left)/r.width*(d.length-1)))),x=d.length<2?500:i/(d.length-1)*1000;$('#cx').setAttribute('d',`M${x} 8V196`);t.style.display='block';t.textContent=d[i].day.slice(5)+' · '+fmt(d[i].views)+' қаралым';t.style.left=Math.max(80,Math.min(r.width-80,x/1000*r.width))+'px';t.style.top='60px'};
+  sv.addEventListener('pointermove',mv);sv.addEventListener('pointerdown',mv);el.addEventListener('pointerleave',()=>{t.style.display='none';$('#cx').removeAttribute('d')})}
+
+/* ---------- 4. Видео ---------- */
+const PRIV={public:'Ашық',private:'Жабық',unlisted:'Сілтемемен'};
+async function loadVids(more){
+  const p={part:'contentDetails',playlistId:active().up,maxResults:50};if(more&&S.vids)p.pageToken=S.vids.next;
+  let d;try{d=await api('playlistItems',p)}catch(e){if(e.code!=='playlistNotFound')throw e;d={items:[]}}
+  const l=await getVids((d.items||[]).map(i=>i.contentDetails.videoId),'snippet,statistics,contentDetails,status');
+  S.vids={l:[...(more&&S.vids?S.vids.l:[]),...l],next:d.nextPageToken}}
+const vidList=()=>{const q=S.vq.toLowerCase(),l=S.vids.l.filter(v=>v.title.toLowerCase().includes(q));return h`${l.length?h`<ul class="list">${l.map(v=>h`<li><img class="mini" src="${v.img}" alt="" loading="lazy"><div class="t"><a href="#videos/${v.id}"><b>${v.title}</b></a><div class="mute small num">${PRIV[v.priv]||''} · ${fmt(v.views)} қаралым · ${ago(v.at)}</div></div><span class="end small num mute">SEO <b style="color:var(--ink)">${seo({title:v.title,desc:v.desc||'',tags:v.tags,key:keyOf(v)},short(v),!v.desc).score}</b></span></li>`)}</ul>`:h`<p class="mute">Видео табылмады.</p>`}${S.vids.next?h`<button class="btn" data-act="more">Тағы жүктеу</button>`:''}`};
+const keyOf=v=>own().get('keys',{})[v.id]||(v.tags||[])[0]||'';
+V.videos=async id=>{
+  if(id)return editor(id);
+  if(!S.vids)await loadVids();
+  return h`<h1>Видеолар</h1><p class="mute">Атау, сипаттама, тег және мұқабаны түзету.</p><section class="card"><div class="f"><label for="vq">Тізімнен іздеу</label><input id="vq" value="${S.vq}" autocomplete="off"></div><div id="vlist">${vidList()}</div></section>`};
+const cleanTags=s=>{const o=new Set();return s.split(/[,\n]/).map(t=>t.trim().replace(/^#/,'')).filter(t=>t&&!o.has(t.toLowerCase())&&o.add(t.toLowerCase()))};
+const tagLen=t=>t.reduce((s,x)=>s+x.length+(/\s/.test(x)?2:0),0)+Math.max(0,t.length-1);
+/* Өз тексеру тізіміміз, YouTube-тың рейтингі емес */
+function seo({title,desc,tags,key},isShort,noDesc){
+  const k=key.toLowerCase().trim(),t=title.toLowerCase(),c=[[!!k&&t.includes(k),20,'Кілт сөз атауда бар'],[!!k&&t.indexOf(k)>=0&&t.indexOf(k)<30,10,'Кілт сөз атаудың басында тұр'],[title.length>=20&&title.length<=(isShort?60:70),15,'Атау ұзындығы 20–'+(isShort?60:70)+' таңба'],[tags.length>=5,10,'Кемінде 5 тег'],[!!k&&tags.some(x=>x.toLowerCase().includes(k)),10,'Кілт сөз тегте бар']];
+  if(!noDesc)c.push([!!k&&desc.slice(0,150).toLowerCase().includes(k),15,'Кілт сөз сипаттаманың алғашқы 150 таңбасында'],[desc.length>=(isShort?80:250),12,'Сипаттама кемінде '+(isShort?80:250)+' таңба'],[(desc.match(/#[\p{L}\d_]+/gu)||[]).length>=1&&(desc.match(/#[\p{L}\d_]+/gu)||[]).length<=5,8,'Сипаттамада 1–5 хэштег']);
+  const max=c.reduce((s,x)=>s+x[1],0);return{c,score:Math.round(c.reduce((s,x)=>s+(x[0]?x[1]:0),0)/max*100)}}
+async function fresh(id){if(!demo)cache.clear();const d=await api('videos',{part:'snippet,contentDetails,status,statistics',id});if(!d.items||!d.items[0])throw new AppErr('Видео табылмады.');return d.items[0]}
+async function editor(id){
+  const v=await fresh(id),s=v.snippet;S.edit={id,orig:s,short:short(toVid(v)),thumb:null};
+  if(s.channelId!==active().id)throw new AppErr('Бұл видео таңдалған арнаға тиесілі емес. Жоғарыдан арнаны ауыстыр.');
+  const hist=own().get('hist',{})[id]||[];
+  return h`<p><a href="#videos">← Видеолар</a></p><h1>Видеоны түзету</h1><p class="mute">«YouTube-қа сақтау» баспайынша арнада ештеңе өзгермейді.</p>
+  <div class="two"><form class="card" data-form="edit" id="ed"><div class="f"><label for="key">Негізгі кілт сөз <span class="count">тек баллға керек</span></label><input id="key" value="${keyOf({id,tags:s.tags})}" autocomplete="off"></div><div class="f"><label for="ti">Атау <span class="count num" id="c1"></span></label><input id="ti" value="${s.title}" autocomplete="off"></div><div class="f"><label for="de">Сипаттама <span class="count num" id="c2"></span></label><textarea id="de" rows="10">${s.description}</textarea></div><div class="f"><label for="ta">Тегтер, үтірмен <span class="count num" id="c3"></span></label><textarea id="ta" rows="3">${(s.tags||[]).join(', ')}</textarea></div><div class="f"><label for="tn">Жаңа мұқаба, JPG не PNG, 2 МБ-қа дейін</label><input type="file" id="tn" accept="image/jpeg,image/png"></div><button class="btn pri" id="rev">Өзгерісті қарау</button></form>
+  <aside><section class="card" id="seo" aria-live="polite"></section><section class="card"><img id="tprev" src="${toVid(v).img}" alt="Мұқаба" style="width:100%;border-radius:8px;display:block"><p class="small" style="margin:10px 0 0"><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTube-та ашу</a></p></section>${hist.length?h`<section class="card"><h2>Бұрынғы нұсқалар</h2><ul class="list">${hist.map((x,i)=>h`<li><div class="t small">${x.title}<div class="mute">${ago(x.t)}</div></div><button class="btn sm" data-act="restore" data-v="${i}">Қою</button></li>`)}</ul></section>`:''}</aside></div><div id="review"></div>`}
+const formVal=()=>({title:$('#ti').value.trim(),desc:$('#de').value,tags:cleanTags($('#ta').value),key:$('#key').value});
+function liveEdit(){const f=()=>{const v=formVal(),r=seo(v,S.edit.short),b=bytes(v.desc),tl=tagLen(v.tags);const c=(e,n,m)=>{$(e).textContent=n+' / '+m;$(e).classList.toggle('over',n>m)};c('#c1',v.title.length,100);c('#c2',b,5000);c('#c3',tl,500);
+  $('#seo').innerHTML=h`<span class="score num">${r.score}</span> <span class="mute">/ 100 SEO</span><ul class="checks">${r.c.map(x=>h`<li class="${x[0]?'ok':''}">${x[2]}</li>`)}</ul><p class="mute small" style="margin:10px 0 0">Бұл біздің тексеру тізімі, YouTube-тың ресми бағасы емес.</p>`;$('#review').innerHTML=''};
+  $('#ed').addEventListener('input',f);f();
+  $('#tn').addEventListener('change',e=>{const x=e.target.files[0];S.edit.thumb=null;if(!x)return;if(!/^image\/(jpeg|png)$/.test(x.type)||x.size>2097152){toast('Мұқаба JPG не PNG, 2 МБ-тан аспауы керек');e.target.value='';return}S.edit.thumb=x;const r=new FileReader;r.onload=()=>$('#tprev').src=r.result;r.readAsDataURL(x)})}
+function review(){
+  const v=formVal(),o=S.edit.orig,er=!v.title?'Атау бос болмауы керек.':v.title.length>100?'Атау 100 таңбадан асты.':/[<>]/.test(v.title+v.desc+v.tags.join())?'YouTube < және > таңбаларын қабылдамайды.':bytes(v.desc)>5000?'Сипаттама 5000 байттан асты. Кирилл әрпі 2 байт.':tagLen(v.tags)>500?'Тегтер 500 таңбадан асты.':'';
+  if(er)return $('#review').innerHTML=h`<div class="note bad" role="alert">${er}</div>`;
+  const ch=[['Атау',o.title,v.title],['Сипаттама',o.description,v.desc],['Тегтер',(o.tags||[]).join(', '),v.tags.join(', ')]].filter(x=>x[1]!==x[2]);
+  S.edit.meta=ch.length>0;S.edit.val=v;
+  if(!ch.length&&!S.edit.thumb)return $('#review').innerHTML=h`<div class="note">Өзгеріс жоқ.</div>`;
+  $('#review').innerHTML=h`<section class="card"><h2>Не өзгереді</h2>${ch.map(x=>h`<h3 class="small">${x[0]}</h3><div class="diff"><div><span class="mute small">Қазір</span>${raw('<br>')}${x[1]||'бос'}</div><div><span class="mute small">Жаңасы</span>${raw('<br>')}${x[2]||'бос'}</div></div>`)}${S.edit.thumb?h`<p>Жаңа мұқаба: ${S.edit.thumb.name}</p>`:''}<button class="btn pri" data-act="save">YouTube-қа сақтау</button></section>`;$('#review').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}
+async function save(){
+  const E=S.edit,{id,orig,val:v}=E;let done=[];
+  try{if(E.meta){
+    const now=(await fresh(id)).snippet;
+    if(now.title!==orig.title||now.description!==orig.description||(now.tags||[]).join()!==(orig.tags||[]).join())throw new AppErr('Видео басқа жерде өзгертілген. Бетті жаңартып, қайта түзет.');
+    const sn={title:v.title,description:v.desc,tags:v.tags,categoryId:now.categoryId};for(const k of['defaultLanguage','defaultAudioLanguage'])if(now[k])sn[k]=now[k];
+    await api('videos',{part:'snippet'},{method:'PUT',body:{id,snippet:sn}});
+    const H=own().get('hist',{});H[id]=[{t:Date.now(),title:orig.title,desc:orig.description,tags:orig.tags||[]},...(H[id]||[])].slice(0,10);own().set('hist',H);const K=own().get('keys',{});K[id]=v.key;own().set('keys',K);
+    E.orig={...now,...sn};E.meta=false;done.push('мәтін')}
+  if(E.thumb){if(!demo){const t=need();spend(50,0);await call('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?uploadType=media&videoId='+encodeURIComponent(id),{method:'POST',body:E.thumb,headers:{'Content-Type':E.thumb.type}},t)}E.thumb=null;done.push('мұқаба')}
+  }catch(e){if(done.length)e.message='Мәтін сақталды, бірақ мұқаба сақталмады: '+e.message;throw e}finally{S.vids=null;cache.clear()}
+  toast(demo?'Демо: YouTube-қа ештеңе жіберілген жоқ':'YouTube-қа сақталды: '+done.join(', '));render()}
+
+/* ---------- 5. Пікірлер ---------- */
+async function loadComments(more){
+  const me=active().id,p={part:'snippet,replies',allThreadsRelatedToChannelId:me,maxResults:100,order:'time',textFormat:'plainText'};if(more&&S.comments)p.pageToken=S.comments.next;
+  const d=await api('commentThreads',p),l=await pool(d.items||[],5,async t=>{const c=t.snippet.topLevelComment,s=c.snippet;let rs=(t.replies&&t.replies.comments)||[];const mine=a=>a.some(r=>(r.snippet.authorChannelId||{}).value===me);let ans=mine(rs),n=t.snippet.totalReplyCount;
+    if(!ans&&n>rs.length){const all=await api('comments',{part:'snippet',parentId:c.id,maxResults:100,textFormat:'plainText'});ans=mine(all.items||[])}
+    return{id:c.id,vid:t.snippet.videoId,who:s.authorDisplayName,img:okUrl(s.authorProfileImageUrl),text:s.textDisplay,at:s.publishedAt,likes:s.likeCount,n,can:t.snippet.canReply!==false,ans,self:(s.authorChannelId||{}).value===me}});
+  const tt=new Map((await getVids(l.map(c=>c.vid).filter(Boolean))).map(v=>[v.id,v.title]));l.forEach(c=>c.vt=tt.get(c.vid)||'Арна пікірі');
+  S.comments={l:[...(more&&S.comments?S.comments.l:[]),...l],next:d.nextPageToken}}
+V.comments=async()=>{if(!S.comments)await loadComments();const l=S.comments.l.filter(c=>S.cf==='all'||(!c.ans&&!c.self));
+  return h`<div class="head"><div><h1>Пікірлер</h1><p class="mute" style="margin:0">Жүктелген ${S.comments.l.length} пікірдің ${S.comments.l.filter(c=>!c.ans&&!c.self).length}-і жауапсыз.</p></div><div class="seg">${[['open','Жауапсыз'],['all','Бәрі']].map(([k,t])=>h`<button data-act="cf" data-v="${k}" aria-pressed="${S.cf===k}">${t}</button>`)}</div></div>
+  <section class="card">${l.length?h`<ul class="list">${l.map(c=>h`<li style="align-items:flex-start"><img class="ava" src="${c.img}" alt="" referrerpolicy="no-referrer"><div class="t"><b>${c.who}</b> <span class="mute small">${ago(c.at)}</span><p style="margin:3px 0;white-space:pre-wrap">${c.text}</p><div class="mute small num">${c.vt} · ${fmt(c.likes)} ұнату · ${c.n} жауап${c.ans?' · сен жауап бердің':''}</div>${c.can&&!c.self?h`<form data-form="reply" data-id="${c.id}" class="row" style="margin-top:9px"><div class="g"><label for="r-${c.id}">Жауабың</label><textarea id="r-${c.id}" name="text" rows="1" required></textarea></div><button class="btn">Жіберу</button></form>`:''}</div></li>`)}</ul>`:h`<p class="mute" style="margin:0">${S.cf==='open'?'Жауапсыз пікір жоқ.':'Пікір жоқ.'}</p>`}</section>${S.comments.next?h`<p style="margin-top:16px"><button class="btn" data-act="moreC">Ескі пікірлерді жүктеу</button></p>`:''}`};
+
+/* ---------- Баптау ---------- */
+V.settings=async()=>{const l=cfg.get('chans',[]),web=/^https?:$/.test(location.protocol);
+return h`<h1>Баптау</h1>${web?'':h`<div class="note bad">Файл компьютерден тікелей ашылып тұр. Демо істейді, бірақ Google-ға кіру үшін бет GitHub Pages-те тұруы керек.</div>`}
+<div class="two"><section class="card"><h2>Google қосылымы</h2><form data-form="cid"><div class="f"><label for="cid">Client ID</label><input id="cid" name="cid" value="${cfg.get('cid','')}" placeholder="….apps.googleusercontent.com" autocomplete="off" spellcheck="false"></div><button class="btn pri">Сақтау</button></form><p class="mute small" style="margin-top:14px">Client secret керек емес, оны ешқайда жазба.</p></section>
+<section class="card"><h2>Арналар</h2>${l.length?h`<ul class="list">${l.map(c=>h`<li><img class="ava" src="${okUrl(c.img)}" alt=""><div class="t"><b>${c.title}</b><div class="mute small">${tokenOf(c.id)?'қосулы':'қайта кіру керек'}</div></div><button class="btn sm" data-act="drop" data-v="${c.id}">Ажырату</button></li>`)}</ul>`:h`<p class="mute">Әлі арна қосылмаған.</p>`}<button class="btn" data-act="add">Арна қосу</button></section></div>
+<section class="card"><h2>Client ID қайдан алынады</h2><ol class="steps"><li>console.cloud.google.com ашып, жаңа жоба жаса.</li><li>APIs & Services → Library: <b>YouTube Data API v3</b> және <b>YouTube Analytics API</b> үшін Enable бас.</li><li>Google Auth Platform: External таңда, Test users тізіміне арнаң тұрған Google поштаны қос.</li><li>Clients → Create client → Web application. Authorized JavaScript origins: <code>${web?location.origin:'https://nn16nn.github.io'}</code></li><li>Client ID-ді көшіріп, жоғарыға қой да, «Арна қосу» бас.</li></ol></section>
+<section class="card"><h2>Дерек</h2><p>Бәсекелестер тізімі, видеоның бұрынғы нұсқалары мен баптау тек осы браузерде тұрады. Google рұқсаты бет жабылғанда өшеді.</p><div class="row"><button class="btn" data-act="export">Көшірме сақтау</button><label class="btn" style="margin:0">Көшірмені ашу<input type="file" id="imp" accept="application/json" hidden></label>${demo?'':h`<button class="btn" data-act="demoOn">Демоны көру</button>`}</div></section>`};
+
+/* ---------- әрекеттер ---------- */
+const busy=async(b,f)=>{if(b)b.disabled=true;try{await f()}catch(e){if(!(e instanceof AppErr))console.error(e);toast(e.message);if(e.code==='auth')shell()}finally{if(b)b.disabled=false}};
+const addRival=async id=>{const l=own().get('rivals',[]);if(l.includes(id))return toast('Бұл арна тізімде бар');if(l.length>=50)return toast('Ең көбі 50 арна');own().set('rivals',[...l,id]);toast('Бәсекелестерге қосылды')};
+const A={
+  demoOn(){demo=true;cfg.set('demo',true);S.ideas=null;reset();location.hash='ideas';render()},demoOff(){demo=false;cfg.set('demo',false);S.ideas=null;reset();render()},
+  retry:()=>render(),login:async()=>{const c=active();await signIn(c&&c.id);render()},add:async()=>{if(demo){demo=false;cfg.set('demo',false)}await signIn();render()},
+  drop:async v=>{const t=ses.get('tok',{});if(t[v]&&window.google)google.accounts.oauth2.revoke(t[v].v,()=>{});delete t[v];ses.set('tok',t);cfg.set('chans',cfg.get('chans',[]).filter(c=>c.id!==v));reset();render()},
+  tag:async v=>{const f={...own().get('idea',IDEA),q:v};own().set('idea',f);await goIdeas(f)},rival:v=>addRival(v),unrival:v=>{own().set('rivals',own().get('rivals',[]).filter(x=>x!==v));render()},
+  feed:v=>{S.feedSort=v;document.querySelectorAll('[data-act=feed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#feed').innerHTML=feedOut()},range:v=>{S.range=+v;render()},
+  more:async()=>{await loadVids(true);$('#vlist').innerHTML=vidList()},moreC:async()=>{await loadComments(true);render()},cf:v=>{S.cf=v;render()},save,
+  restore:i=>{const x=own().get('hist',{})[S.edit.id][+i];$('#ti').value=x.title;$('#de').value=x.desc;$('#ta').value=x.tags.join(', ');$('#ti').dispatchEvent(new Event('input',{bubbles:true}));toast('Ескі нұсқа қойылды. Енді «Өзгерісті қарау» бас')},
+  export(){const o={v:1,cid:cfg.get('cid',''),rivals:store(localStorage,'tz:').get('rivals',[]),keys:store(localStorage,'tz:').get('keys',{}),hist:store(localStorage,'tz:').get('hist',{})},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='tizgin-'+iso(Date.now())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}};
+async function goIdeas(f){const o=$('#out');$('#q').value=f.q;o.innerHTML='<div class="load">Арналардың өз деңгейі есептеліп жатыр</div>';const g=gen;try{const r=await runIdeas(f);S.ideas=r;if(g===gen)o.innerHTML=ideaOut(r)}catch(e){if(g===gen)o.innerHTML=errBox(e)}}
+const F={ideas:async f=>{const v=Object.fromEntries(new FormData(f));v.q=v.q.trim();if(!v.q)return;own().set('idea',v);await goIdeas(v)},rival:async f=>{await addRival((await findChan(new FormData(f).get('q'))).id);render()},edit:()=>review(),
+  cid:f=>{const v=new FormData(f).get('cid').trim();if(!/^[\w-]+\.apps\.googleusercontent\.com$/.test(v))return toast('Бұл Client ID емес. Ол .apps.googleusercontent.com деп аяқталады');cfg.set('cid',v);loadGsi().catch(()=>{});toast('Сақталды. Енді «Арна қосу» бас')},
+  reply:async f=>{const t=new FormData(f).get('text').trim();if(!t)return;await api('comments',{part:'snippet'},{method:'POST',body:{snippet:{parentId:f.dataset.id,textOriginal:t}}});const c=S.comments.l.find(c=>c.id===f.dataset.id);c.ans=true;c.n++;toast(demo?'Демо: пікір жіберілген жоқ':'Жауап жарияланды');
+    const li=f.closest('li');if(S.cf==='open')li.remove();else f.remove()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)busy(b,()=>A[b.dataset.act](b.dataset.v))});
+document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.form)return;e.preventDefault();busy(f.querySelector('button:not([type=button])'),()=>F[f.dataset.form](f))});
+document.addEventListener('input',e=>{if(e.target.id==='vq'){S.vq=e.target.value;$('#vlist').innerHTML=vidList()}});
+document.addEventListener('change',e=>{if(e.target.id==='pick'){cfg.set('active',e.target.value);reset();if(route()[1])location.hash=route()[0];else render()}
+  if(e.target.id==='imp'&&e.target.files[0])e.target.files[0].text().then(t=>{const o=JSON.parse(t);if(o.v!==1||!Array.isArray(o.rivals))throw 0;const s=store(localStorage,'tz:');if(o.cid)s.set('cid',String(o.cid));s.set('rivals',o.rivals.filter(x=>/^UC[\w-]{22}$/.test(x)));if(o.keys)s.set('keys',o.keys);if(o.hist)s.set('hist',o.hist);toast('Көшірме ашылды');render()}).catch(()=>toast('Бұл Тізгін көшірмесі емес'))});
+addEventListener('hashchange',()=>{scrollTo(0,0);render()});
+
+/* ---------- Демо: ойдан шығарылған дерек, желіге шықпайды ---------- */
+const Demo=(()=>{
+  let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(R()*a.length)];
+  const pic=(a,b,t)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="${a}"/><circle cx="${60+t*31%200}" cy="90" r="${34+t%30}" fill="${b}"/><rect x="0" y="146" width="${80+t*47%220}" height="34" fill="${b}" opacity=".5"/></svg>`);
+  const PAL=[['#23425a','#f0c95a'],['#7a3b2e','#f3e3d0'],['#2f5d50','#bfe3c4'],['#41365c','#e7a977'],['#c9d6d2','#27433c'],['#8a6a1f','#fff1c9']];
+  const T=['Find the odd shape in 5 seconds','Can your eyes keep up with this?','Only fast eyes spot the change','Follow the ball: level 10','How many triangles do you see?','Your focus test for today','Spot the moving dot','Which line is longer?','30 second attention challenge','Can you beat level 7?'],N=['Pattern Lab','Quick Eyes','Focus Daily','Dot Theory','Mind Minute','Visual Club','Sharp Look','Level Up Eyes'];
+  const TG=['eye test','focus test','brain game','attention test','visual puzzle','challenge'];
+  const chs=[],vs=new Map(),ups={};
+  const mk=(c,i,base)=>{const id=(c.id.slice(2,6)+'vid'+String(i).padStart(4,'0')),age=(i*3+R()*3+.5)*DAY,hit=R()<.13?4+R()*22:.5+R()*1.2,p=pick(PAL),sec=R()<.7?20+Math.floor(R()*40):300+Math.floor(R()*700);const v={id,snippet:{title:pick(T)+(i%3?'':' #'+(i+1)),description:i%2?'Quick eye test. Follow the ball and write your score.':'',channelId:c.id,channelTitle:c.snippet.title,publishedAt:new Date(Date.now()-age).toISOString(),tags:TG.filter(()=>R()<.55),categoryId:'24',thumbnails:{medium:{url:pic(p[0],p[1],i*7+3)}}},statistics:{viewCount:String(Math.round(base*hit)),likeCount:'10'},contentDetails:{duration:`PT${Math.floor(sec/60)}M${sec%60}S`},status:{privacyStatus:'public'}};vs.set(id,v);ups[c.up].push(id)};
+  ['Демо арна',...N].forEach((n,i)=>{const id='UC'+String.fromCharCode(97+i).repeat(4)+'demo00000000000000',up='UU'+id.slice(2),subs=i?Math.round(10**(3+R()*2.6)):640,c={id,up,snippet:{title:n,thumbnails:{default:{url:pic(...PAL[i%6],i)}}},statistics:{subscriberCount:String(subs)},contentDetails:{relatedPlaylists:{uploads:up}}};ups[up]=[];chs.push(c);for(let k=0;k<24;k++)mk(c,k,i?subs*(.2+R()*.5):900)});
+  const me={id:chs[0].id,title:'Демо арна',img:chs[0].snippet.thumbnails.default.url,up:chs[0].up};
+  const cm=['Got level 8, almost lost it at the end','Make a harder one please','Is this really good for your eyes?','I blinked and lost the ball'].map((t,i)=>({snippet:{videoId:ups[me.up][i],totalReplyCount:i===3?1:0,canReply:true,topLevelComment:{id:'c'+i,snippet:{authorDisplayName:'@viewer'+(i+1),authorProfileImageUrl:pic(...PAL[i],i),authorChannelId:{value:'v'+i},textDisplay:t,publishedAt:new Date(Date.now()-(i*9+2)*36e5).toISOString(),likeCount:i*3}}},replies:i===3?{comments:[{snippet:{authorChannelId:{value:me.id}}}]}:undefined}));
+  const rep=p=>{const D=p.dimensions,a=+new Date(p.startDate),n=Math.round((new Date(p.endDate)-a)/DAY)+1,H=['views','estimatedMinutesWatched'],t=(h,r)=>({columnHeaders:h.map(name=>({name})),rows:r}),dv=d=>Math.round(700+400*Math.sin(d/4.3)+(d%11)*60+Math.max(0,d-20430)*2);
+    if(D==='day')return t(['day',...H,'subscribersGained','subscribersLost'],Array.from({length:n-2},(_,i)=>{const d=Math.floor(a/DAY)+i,v=dv(d);return[iso(d*DAY),v,Math.round(v*.45),Math.round(v/150),d%5?0:1]}));
+    if(D==='insightTrafficSourceType')return t([D,...H],[['SHORTS',16e3,5e3],['YT_SEARCH',3900,2e3],['SUBSCRIBER',2100,900],['RELATED_VIDEO',1500,800],['EXT_URL',600,90]]);
+    if(D==='video'){const k=Date.now()-new Date(p.endDate)>5*DAY?2:5;return t([D,...H,'averageViewPercentage','subscribersGained'],ups[me.up].slice(0,14).map((id,i)=>[id,Math.round(2600/(1+(i*k)%9)),400,48+i*2,3]).sort((x,y)=>y[1]-x[1]))}
+    return t(['day','creatorContentType',...H],[[p.endDate,'shorts',9e4,4e4],[p.endDate,'videoOnDemand',2e4,55200]])};
+  const api=async(path,p,m,b)=>{await new Promise(r=>setTimeout(r,120));const it=l=>structuredClone({items:l});
+    if(path==='reports')return rep(p);
+    if(m==='PUT'){Object.assign(vs.get(b.id).snippet,b.snippet);return{}}if(m!=='GET')return{};
+    if(path==='search')return it([...vs.values()].filter(v=>v.snippet.channelId!==me.id&&v.snippet.publishedAt>p.publishedAfter).sort((a,b)=>b.statistics.viewCount-a.statistics.viewCount).slice(0,50).map(v=>({id:{videoId:v.id}})));
+    if(path==='videos')return it(p.id.split(',').map(i=>vs.get(i)).filter(Boolean));
+    if(path==='channels')return it(p.id?chs.filter(c=>p.id.split(',').includes(c.id)):[chs[1+p.forHandle.length%8]]);
+    if(path==='playlistItems')return it((ups[p.playlistId]||[]).slice(0,p.maxResults).map(videoId=>({contentDetails:{videoId}})));
+    return path==='commentThreads'?it(cm):it([])};
+  return{me,api}})();
+if(cfg.get('cid',''))loadGsi().catch(()=>{});
+render();
+</script>
+</body>
+</html>
